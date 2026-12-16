@@ -1,12 +1,15 @@
-FROM node:alpine
+FROM node:24-alpine
 
 WORKDIR /app
+ENV NODE_ENV=production
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-COPY src ./src
+COPY --chown=node:node src ./src
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+USER node
+
+CMD ["node", "src/server.js"]
